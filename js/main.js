@@ -1,60 +1,98 @@
-var api = "https://blog.wdsky.top/";
+// ========== WdskyHomePage v2 — 原生 JS ==========
 
-$(document).ready(function () {
-    $(".loading").hide();
-    getAchives();
-    getHitokoto();
-});
+// --- 移动端竖屏检测：禁用视频，使用随机图片背景 ---
+var isMobilePortrait = window.matchMedia('(pointer: coarse) and (orientation: portrait)').matches;
+var useVideo = !isMobilePortrait;
+var bv = null;
+var IMG_API = 'https://api.kuroko.cn/rand/ecy-img/pe.php';
 
-$('#fold').click(function () {
-    $('body').toggleClass('folded');
-    var $i = $(this).find('i');
-    if ($('body').hasClass('folded')) {
-        $i.removeClass('fa-compress').addClass('fa-expand');
+function setRandomBg() {
+    document.body.style.backgroundImage = 'url(' + IMG_API + '?_t=' + Date.now() + ')';
+    document.body.style.backgroundSize = 'cover';
+    document.body.style.backgroundPosition = 'center';
+}
+
+if (useVideo) {
+    var videoUrls = [
+        'https://cdn.wdsky.top/doyoulikerain.mp4',
+        'https://cdn.wdsky.top/BV1QWPqedE89-heaven-dungeon.mp4',
+        'https://cdn.wdsky.top/BV1SMQUYpEjT-superhatred.mp4',
+        'https://cdn.wdsky.top/av95473051.mp4',
+        'https://cdn.wdsky.top/BV1is411w7fb.mp4',
+        'https://cdn.wdsky.top/BV14X4y1m7CQ-YourName.mp4'
+    ];
+    var videoUrl = videoUrls[Math.floor(Math.random() * videoUrls.length)];
+    bv = new Bideo();
+    bv.init({
+        videoEl: document.querySelector('#background_video'),
+        container: document.querySelector('body'),
+        resize: true,
+        src: [{ src: videoUrl, type: 'video/mp4' }],
+        onLoad: function () {
+            document.querySelector('#video_cover').style.display = 'none';
+        }
+    });
+} else {
+    document.getElementById('background_video').style.display = 'none';
+    document.getElementById('volume').style.display = 'none';
+    setRandomBg();
+}
+
+// --- Fold ---
+document.getElementById('fold').addEventListener('click', function () {
+    document.body.classList.toggle('folded');
+    var i = this.querySelector('i');
+    if (document.body.classList.contains('folded')) {
+        i.classList.remove('fa-compress');
+        i.classList.add('fa-expand');
     } else {
-        $i.removeClass('fa-expand').addClass('fa-compress');
+        i.classList.remove('fa-expand');
+        i.classList.add('fa-compress');
     }
 });
 
-// 音量控制：滑块 0-100%，localStorage 持久化
+// --- Volume Control ---
 var savedVol = 0;
 try {
     var s = localStorage.getItem('bgVideoVolume');
     if (s !== null) savedVol = parseFloat(s);
-} catch(e) {}
+} catch (e) {}
 
 function updateVolumeIcon(vol) {
-    var $i = $('#volume i');
-    $i.removeClass('fa-volume-off fa-volume-down fa-volume-up');
-    if (vol === 0) $i.addClass('fa-volume-off');
-    else if (vol <= 0.3) $i.addClass('fa-volume-down');
-    else $i.addClass('fa-volume-up');
+    var i = document.querySelector('#volume i');
+    i.classList.remove('fa-volume-off', 'fa-volume-down', 'fa-volume-up');
+    if (vol === 0) i.classList.add('fa-volume-off');
+    else if (vol <= 0.3) i.classList.add('fa-volume-down');
+    else i.classList.add('fa-volume-up');
 }
 
 function setVolume(val) {
+    if (!useVideo) return;
     val = Math.max(0, Math.min(1, val));
     bv.videoEl.volume = val;
     bv.videoEl.muted = (val === 0);
-    $('#volume-slider').val(Math.round(val * 100));
+    document.getElementById('volume-slider').value = Math.round(val * 100);
     updateVolumeIcon(val);
     if (val > 0) {
         savedVol = val;
-        try { localStorage.setItem('bgVideoVolume', val); } catch(e) {}
+        try { localStorage.setItem('bgVideoVolume', val); } catch (e) {}
     }
 }
 
-// Start muted (autoplay policy), slider shows saved position
-bv.videoEl.volume = 0;
-bv.videoEl.muted = true;
-$('#volume-slider').val(Math.round(savedVol * 100));
+if (useVideo) {
+    bv.videoEl.volume = 0;
+    bv.videoEl.muted = true;
+}
+document.getElementById('volume-slider').value = Math.round(savedVol * 100);
 updateVolumeIcon(0);
 
-$('#volume-slider').on('input', function () {
-    setVolume(this.value / 100);
+document.getElementById('volume-slider').addEventListener('input', function () {
+    if (useVideo) setVolume(this.value / 100);
 });
 
-$('#volume i').click(function (e) {
+document.querySelector('#volume i').addEventListener('click', function (e) {
     e.stopPropagation();
+    if (!useVideo) return;
     var cur = bv.videoEl.volume;
     if (cur === 0) {
         var restore = savedVol > 0 ? savedVol : 0.3;
@@ -64,134 +102,244 @@ $('#volume i').click(function (e) {
     }
 });
 
-// Slider hover: JS timeout avoids gap between icon and slider
 var sliderTimer;
-$('#volume').on('mouseenter', function () {
+var volEl = document.getElementById('volume');
+var volSlider = document.getElementById('volume-slider');
+volEl.addEventListener('mouseenter', function () {
     clearTimeout(sliderTimer);
-    $('#volume-slider').show();
-}).on('mouseleave', function () {
-    sliderTimer = setTimeout(function () {
-        $('#volume-slider').hide();
-    }, 200);
+    volSlider.style.display = 'block';
 });
-$('#volume-slider').on('mouseenter', function () {
-    clearTimeout(sliderTimer);
-}).on('mouseleave', function () {
-    sliderTimer = setTimeout(function () {
-        $('#volume-slider').hide();
-    }, 200);
+volEl.addEventListener('mouseleave', function () {
+    sliderTimer = setTimeout(function () { volSlider.style.display = 'none'; }, 200);
+});
+volSlider.addEventListener('mouseenter', function () { clearTimeout(sliderTimer); });
+volSlider.addEventListener('mouseleave', function () {
+    sliderTimer = setTimeout(function () { volSlider.style.display = 'none'; }, 200);
 });
 
-// 随机切换视频
-$('#shuffle').click(function () {
-    var url = videoUrls[Math.floor(Math.random() * videoUrls.length)];
-    var video = bv.videoEl;
-    while (video.firstChild) {
-        video.removeChild(video.firstChild);
+// --- Shuffle ---
+document.getElementById('shuffle').addEventListener('click', function () {
+    if (useVideo) {
+        var url = videoUrls[Math.floor(Math.random() * videoUrls.length)];
+        var video = bv.videoEl;
+        while (video.firstChild) video.removeChild(video.firstChild);
+        var source = document.createElement('source');
+        source.src = url;
+        source.type = 'video/mp4';
+        video.appendChild(source);
+        bv.onLoadCalled = false;
+        video.load();
+        video.play();
+    } else {
+        setRandomBg();
     }
-    var source = document.createElement('source');
-    source.src = url;
-    source.type = 'video/mp4';
-    video.appendChild(source);
-    bv.onLoadCalled = false;
-    video.load();
-    video.play();
 });
 
-$('.menu a').click(function () {
-    target = $(this).attr('goto');
-    switchTo(target);
+// --- Menu Switching ---
+document.querySelectorAll('.menu a').forEach(function (link) {
+    link.addEventListener('click', function () {
+        var target = this.getAttribute('goto');
+        switchTo(target);
+    });
 });
 
 function switchTo(target) {
-    $('.right section').each(function () {
-        $(this).removeClass('active');
-    });
-    $(target).addClass('active');
+    document.querySelectorAll('.menu a').forEach(function (a) { a.classList.remove('active'); });
+    document.querySelector('.menu a[goto="' + target + '"]').classList.add('active');
+    document.querySelectorAll('.right section').forEach(function (s) { s.classList.remove('active'); });
+    document.querySelector(target).classList.add('active');
 }
 
-function getAchives() {
-    t = ``;
-    $.ajax({
-        type: "GET",
-        url: api + "wp-json/wp/v2/posts?per_page=10&page=1&_fields=date,title,link",
-        dataType: "json",
-        success: function (json) {
-            for (var i = 0; i < json.length; i++) {
-                title = json[i].title.rendered;
-                link = json[i].link;
-                time = new Date(json[i].date).Format("yyyy-MM-dd");
-                t += `<li><a href="${link}" target="_blank">${title} <span class="meta">/ ${time}</span></a></li>`;
-                $('.archive-list').html(t);
+// --- Render Navigation (uses inline NAV_DATA) ---
+function loadNavigation() {
+    var data = window.NAV_DATA;
+    if (!data) {
+        document.getElementById('nav-grid').innerHTML = '<p style="color:#fff;text-align:center;">导航数据加载失败，请刷新页面</p>';
+        return;
+    }
+    var grid = document.getElementById('nav-grid');
+    var html = '';
+    data.categories.forEach(function (cat) {
+        html += '<div class="nav-category">';
+        html += '<h3 class="nav-cat-title"><i class="fa ' + cat.icon + '"></i> ' + cat.name + '</h3>';
+        html += '<div class="nav-cards">';
+        cat.items.forEach(function (item) {
+            html += '<a href="' + item.url + '" target="_blank" class="nav-card" title="' + item.desc + '">';
+            html += '<div class="nav-card-icon"><i class="fa ' + item.icon + '"></i></div>';
+            html += '<div class="nav-card-info">';
+            html += '<span class="nav-card-name">' + item.name;
+            if (item['cdn-icon']) {
+                html += '<i class="fa ' + item['cdn-icon'] + ' nav-card-cdn" title="' + (item['cdn-title'] || '') + '"></i>';
             }
-        }
-    })
-}
-
-function getHitokoto() {
-    $.ajax({
-        url: "https://v1.hitokoto.cn/",
-        dataType: "json",
-        success: function (result) {
-            write(result.hitokoto + " —— " + result.from);
-        },
-        error: function () {
-            write("Error...");
-        }
+            html += '</span>';
+            html += '<span class="nav-card-desc">' + item.desc + '</span>';
+            html += '</div>';
+            html += '<i class="fa fa-arrow-right nav-card-arrow"></i>';
+            html += '</a>';
+        });
+        html += '</div></div>';
     });
+    grid.innerHTML = html;
 }
 
-function write(text) {
-    if (text.length < 30) {
-        $('#hitokoto').html(text);
+// --- Blog Posts from WP REST API ---
+function loadArchives() {
+    fetch('https://blog.wdsky.top/wp-json/wp/v2/posts?per_page=10&page=1&_fields=date,title,link')
+        .then(function (r) { return r.json(); })
+        .then(function (posts) {
+            var list = document.getElementById('archive-list');
+            var html = '';
+            posts.forEach(function (post) {
+                var d = new Date(post.date);
+                var dateStr = d.getFullYear() + '-' +
+                    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(d.getDate()).padStart(2, '0');
+                html += '<li><a href="' + post.link + '" target="_blank">' +
+                    post.title.rendered +
+                    ' <span class="meta">/ ' + dateStr + '</span></a></li>';
+            });
+            if (html) {
+                list.innerHTML = html;
+            } else {
+                list.innerHTML = '<li><a href="https://blog.wdsky.top">如果文章长时间不加载，请点此前往博客</a></li>';
+            }
+        })
+        .catch(function () {
+            document.getElementById('archive-list').innerHTML =
+                '<li><a href="https://blog.wdsky.top">文章加载失败，请点此前往博客</a></li>';
+        });
+}
+
+// --- Hitokoto (仅 footer) ---
+function loadHitokoto() {
+    fetch('https://v1.hitokoto.cn/')
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            var text = data.hitokoto + ' —— ' + data.from;
+            if (text.length < 60) {
+                document.getElementById('hitokoto-footer').textContent = text;
+            } else {
+                loadHitokoto();
+            }
+        })
+        .catch(function () {
+            document.getElementById('hitokoto-footer').textContent = '';
+        });
+}
+
+// --- Site Runtime (仅 footer) ---
+function secondToDate(second) {
+    if (!second) return [0, 0, 0, 0, 0];
+    var time = [0, 0, 0, 0, 0];
+    if (second >= 365 * 24 * 3600) {
+        time[0] = Math.floor(second / (365 * 24 * 3600));
+        second %= 365 * 24 * 3600;
+    }
+    if (second >= 24 * 3600) {
+        time[1] = Math.floor(second / (24 * 3600));
+        second %= 24 * 3600;
+    }
+    if (second >= 3600) {
+        time[2] = Math.floor(second / 3600);
+        second %= 3600;
+    }
+    if (second >= 60) {
+        time[3] = Math.floor(second / 60);
+        second %= 60;
+    }
+    if (second > 0) time[4] = second;
+    return time;
+}
+
+function updateRuntime() {
+    var createTime = Math.round(new Date(Date.UTC(2020, 10, 25, 9, 0, 0)).getTime() / 1000);
+    var now = Math.round((Date.now() + 8 * 60 * 60 * 1000) / 1000);
+    var currentTime = secondToDate(now - createTime);
+    var timeStr = currentTime[0] + '年' + currentTime[1] + '天' +
+        currentTime[2] + '时' + currentTime[3] + '分' + currentTime[4] + '秒';
+    var elF = document.getElementById('htmer_time_footer');
+    if (elF) elF.textContent = timeStr;
+}
+
+// --- Friend Links ---
+function loadFriendLinks() {
+    var container = document.getElementById('friend-links');
+    if (!container) return;
+
+    function render(data) {
+        if (!data || !data.links || !data.links.length) {
+            container.innerHTML = '<p class="placeholder">友链招募中，欢迎交换链接~</p>';
+            return;
+        }
+        var html = '';
+        data.links.forEach(function (link) {
+            html += '<a href="' + link.url + '" target="_blank" rel="noopener" class="friend-card">';
+            html += '<span class="friend-avatar">';
+            if (link.avatar) {
+                html += '<img src="' + link.avatar + '" alt="" loading="lazy">';
+            } else {
+                html += '<i class="fa fa-link"></i>';
+            }
+            html += '</span>';
+            html += '<span class="friend-info">';
+            html += '<span class="friend-name">' + link.name + '</span>';
+            if (link.desc) {
+                html += '<span class="friend-desc">' + link.desc + '</span>';
+            }
+            html += '</span>';
+            html += '</a>';
+        });
+        container.innerHTML = html;
+    }
+
+    // 优先内嵌数据，回退 fetch
+    if (window.FRIEND_DATA) {
+        render(window.FRIEND_DATA);
     } else {
-        getHitokoto();
+        fetch('friend-links.json')
+            .then(function (r) { return r.json(); })
+            .then(render)
+            .catch(function () {
+                container.innerHTML = '<p class="placeholder">友链招募中，欢迎交换链接~</p>';
+            });
     }
 }
 
-// 对Date的扩展，将 Date 转化为指定格式的String
-// 月(M)、日(d)、小时(h)、分(m)、秒(s)、季度(q) 可以用 1-2 个占位符， 
-// 年(y)可以用 1-4 个占位符，毫秒(S)只能用 1 个占位符(是 1-3 位的数字) 
-// 例子： 
-// (new Date()).Format("yyyy-MM-dd hh:mm:ss.S") ==> 2006-07-02 08:09:04.423 
-// (new Date()).Format("yyyy-M-d h:m:s.S")      ==> 2006-7-2 8:9:4.18 
-Date.prototype.Format = function (fmt) { //author: meizz 
-    var o = {
-        "M+": this.getMonth() + 1, //月份 
-        "d+": this.getDate(), //日 
-        "h+": this.getHours(), //小时 
-        "m+": this.getMinutes(), //分 
-        "s+": this.getSeconds(), //秒 
-        "q+": Math.floor((this.getMonth() + 3) / 3), //季度 
-        "S": this.getMilliseconds() //毫秒 
-    };
-    if (/(y+)/.test(fmt)) fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
-    for (var k in o)
-        if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
-    return fmt;
-}
-
-//异步加载背景
-
-function blobToDataURI(blob, callback) {
-    var reader = new FileReader();
-    reader.onload = function (e) {
-        callback(e.target.result);
-    }
-    reader.readAsDataURL(blob);
-}
-var url = "img/bg.webp";
-var xhr = new XMLHttpRequest();
-xhr.open('GET', url, true);
-xhr.responseType = "blob";
-xhr.onload = function () {
-    if (this.status == 200) {
-        var blob = this.response;
-        blobToDataURI(blob, function (t) {
-            $("body").css("background-image", "url('" + t + "')");
-            $("#background-small").addClass("smallBg");
-            $("#background-small").css("opacity", "0");
+// --- Register Service Worker (PWA) ---
+function registerSW() {
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(function () {
+            // SW 注册失败静默忽略
         });
     }
 }
-xhr.send();
+
+// --- Init ---
+document.addEventListener('DOMContentLoaded', function () {
+    loadNavigation();
+    loadArchives();
+    loadHitokoto();
+    loadFriendLinks();
+    updateRuntime();
+    setInterval(updateRuntime, 1000);
+    registerSW();
+});
+
+// --- Async background image fallback (desktop only) ---
+if (useVideo) {
+    (function () {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', 'img/bg.webp', true);
+        xhr.responseType = 'blob';
+        xhr.onload = function () {
+            if (this.status === 200) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    document.body.style.backgroundImage = "url('" + e.target.result + "')";
+                };
+                reader.readAsDataURL(this.response);
+            }
+        };
+        xhr.send();
+    })();
+}

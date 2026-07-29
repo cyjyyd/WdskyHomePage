@@ -1,7 +1,6 @@
-
 <!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-
     <meta charset="UTF-8">
     <title>万毒不侵</title>
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -9,273 +8,263 @@
     <meta http-equiv="Cache-Control" content="no-siteapp">
     <meta name="robots" content="index,follow">
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-    <meta name="keywords" content="万毒不侵,WD,主页">
-    <meta name="description" content="万毒不侵的个人主页">
+    <meta name="keywords" content="万毒不侵,WD,主页,导航">
+    <meta name="description" content="万毒不侵的个人主页与导航站">
     <link rel="stylesheet" href="css/font-awesome.css">
     <link rel="icon" type="image/x-icon" href="https://cdn.wdsky.top/favicon.ico">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#000000">
     <link rel="stylesheet" href="css/main.css">
-    <script src="js/jquery.min.js"></script>
-    <script src="js/aplayer.min.js"></script>
-    <style type="text/css">
-        a:link {color:#FFFFFF;}      /* 未访问链接*/
-        a:visited {color:#FFFFFF;}  /* 已访问链接 */
-        a:hover {color:#00FBFF;}  /* 鼠标移动到链接上 */
-        a:active {color:#0000FF;}  /* 鼠标点击时 */
-    </style>
-    <meta content="width=device-width, initial-scale=1" name="viewport">
     <style>
-        * {margin: 0; padding: 0;}
-        html, body {width: 100%; height: 100%; overflow: hidden;}
-        
-        #background_video {position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); object-fit: cover; height: 100%; width: 100%; z-index: -9999;}
-        #video_cover {position: absolute; width: 100%; height: 100%; background: url(''); background-size: cover; background-position: center;}
-        #overlay {position: absolute; top: 0; right: 0; left: 0; bottom: 0; background: rgba(0,0,0,0.5);}
-        #video_controls {position: absolute; right: 16px; bottom: 24px; display: flex; align-items: center; gap: 12px; z-index: 10;}
-        #video_controls span {width: 24px; height: 24px; cursor: pointer; opacity: 0.75; transition: opacity 0.3s; display: flex; align-items: center; justify-content: center;}
-        #video_controls span:hover {opacity: 1;}
-        #video_controls span i {color: #fff; font-size: 18px; text-shadow: 0 0 4px rgba(0,0,0,0.8);}
-        #volume{position:relative}
-        #volume-slider{display:none;position:absolute;bottom:32px;left:50%;transform:translateX(-50%);width:100px;height:4px;-webkit-appearance:none;appearance:none;background:rgba(255,255,255,.3);border-radius:2px;outline:none;cursor:pointer}
-        #volume-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 0 4px rgba(0,0,0,.5)}
-        #volume-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;cursor:pointer;border:none;box-shadow:0 0 4px rgba(0,0,0,.5)}
-    </style>
-       <style type="text/css">
-        a:link {color:#FFFFFF;}      /* 未访问链接*/
-        a:visited {color:#FFFFFF;}  /* 已访问链接 */
-        a:hover {color:#00FBFF;}  /* 鼠标移动到链接上 */
-        a:active {color:#0000FF;}  /* 鼠标点击时 */
-    </style>
-    <meta content="width=device-width, initial-scale=1" name="viewport">
-    <style>
-        * {margin: 0; padding: 0;}
-        html, body {width: 100%; height: 100%; overflow: hidden;}
-        
-        #background_video {position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); object-fit: cover; height: 100%; width: 100%; z-index: -9999;}
-        #video_cover {position: absolute; width: 100%; height: 100%; background: url(''); background-size: cover; background-position: center;}
-        #overlay {position: absolute; top: 0; right: 0; left: 0; bottom: 0; background: rgba(0,0,0,0.5);}
-        #video_controls {position: absolute; right: 16px; bottom: 24px; display: flex; align-items: center; gap: 12px; z-index: 10;}
-        #video_controls span {width: 24px; height: 24px; cursor: pointer; opacity: 0.75; transition: opacity 0.3s; display: flex; align-items: center; justify-content: center;}
-        #video_controls span:hover {opacity: 1;}
-        #video_controls span i {color: #fff; font-size: 18px; text-shadow: 0 0 4px rgba(0,0,0,0.8);}
-        #volume{position:relative}
-        #volume-slider{display:none;position:absolute;bottom:32px;left:50%;transform:translateX(-50%);width:100px;height:4px;-webkit-appearance:none;appearance:none;background:rgba(255,255,255,.3);border-radius:2px;outline:none;cursor:pointer}
-        #volume-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 0 4px rgba(0,0,0,.5)}
-        #volume-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;cursor:pointer;border:none;box-shadow:0 0 4px rgba(0,0,0,.5)}
+        a:link, a:visited { color: #FFFFFF; }
+        a:hover { color: #00FBFF; }
+        a:active { color: #0000FF; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; overflow: hidden; }
+        #container { position: relative; width: 100%; min-height: 100%; display: flex; align-items: center; justify-content: center; }
+        #background_video {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover; height: 100%; width: 100%; z-index: -9999;
+        }
+        #video_cover {
+            position: absolute; width: 100%; height: 100%;
+            background-size: cover; background-position: center;
+        }
+        #overlay {
+            position: absolute; top: 0; right: 0; left: 0; bottom: 0;
+            background: rgba(0,0,0,0.5); z-index: -1;
+        }
+        #video_controls {
+            position: absolute; right: 16px; bottom: 24px;
+            display: flex; align-items: center; gap: 12px; z-index: 10;
+        }
+        #video_controls span {
+            width: 24px; height: 24px; cursor: pointer; opacity: 0.75;
+            transition: opacity 0.3s; display: flex; align-items: center; justify-content: center;
+        }
+        #video_controls span:hover { opacity: 1; }
+        #video_controls span i {
+            color: #fff; font-size: 18px; text-shadow: 0 0 4px rgba(0,0,0,0.8);
+        }
+        #volume { position: relative; }
+        #volume-slider {
+            display: none; position: absolute; bottom: 32px; left: 50%;
+            transform: translateX(-50%); width: 100px; height: 4px;
+            -webkit-appearance: none; appearance: none;
+            background: rgba(255,255,255,.3); border-radius: 2px; outline: none; cursor: pointer;
+        }
+        #volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 14px; height: 14px;
+            border-radius: 50%; background: #fff; cursor: pointer; box-shadow: 0 0 4px rgba(0,0,0,.5);
+        }
+        #volume-slider::-moz-range-thumb {
+            width: 14px; height: 14px; border-radius: 50%;
+            background: #fff; cursor: pointer; border: none; box-shadow: 0 0 4px rgba(0,0,0,.5);
+        }
+        #overlay, #main_content { transition: opacity .5s ease; }
+        body.folded #overlay, body.folded #main_content { opacity: 0; pointer-events: none; }
     </style>
 </head>
-
 <body>
-  <div id="container">
-      <video id="background_video" loop="" muted="">你的浏览器好像不支持内嵌视频诶，换个浏览器吧~</video>
-      <div id="video_cover" style="display: none;"></div>
-      <div id="overlay"></div>
-      <div id="video_controls">
-        <span id="fold" title="折叠内容">
-          <i class="fa fa-compress"></i>
-        </span>
-        <span id="shuffle" title="换一个视频">
-          <i class="fa fa-random"></i>
-        </span>
+<div id="container">
+    <video id="background_video" loop muted>你的浏览器好像不支持内嵌视频诶，换个浏览器吧~</video>
+    <div id="video_cover" style="display: none;"></div>
+    <div id="overlay"></div>
+    <div id="video_controls">
+        <span id="fold" title="折叠内容"><i class="fa fa-compress"></i></span>
+        <span id="shuffle" title="换一个视频"><i class="fa fa-random"></i></span>
         <span id="volume" title="音量调节">
-          <i class="fa fa-volume-off"></i>
-          <input type="range" id="volume-slider" min="0" max="100" value="0">
+            <i class="fa fa-volume-off"></i>
+            <input type="range" id="volume-slider" min="0" max="100" value="0">
         </span>
-      </div>
-      
-      <section id="main_content">
-    <div class="loading" style="display: none;">
-        <div class="spinner">
-            <div class="rect1"></div>
-            <div class="rect2"></div>
-            <div class="rect3"></div>
-            <div class="rect4"></div>
-            <div class="rect5"></div>
-        </div>
     </div>
-    
-    <main>
-        <div class="content">
-            <div class="left">
-                <div class="avatar">
-                    <img src="https://cdn.wdsky.top/favicon.ico">
-                </div>
-                <ul class="menu">
-                    <li>
-                        <a goto="#home" class="active">主页</a>
-                    </li>
-                    <li>
-                        <a goto="#archives">博客</a>
-                    </li>
-                    <li>
-                        <a goto="#contact">联系</a>
-                    </li>
-                    <li>
-                        <a goto="#donate">捐赠</a>
-                    </li>
-                </ul>
-                <div class="copyright">
-                    Made with
-                    <i class="fa fa-heart"></i> by
-                    <br>
-                    <a href="https://fly.moe" target="_blank">Fly</a> & <a href="https://vov.moe" target="_blank">TJ</a>
-					<br>
-					Mod by WanDu
-                </div>
-            </div>
-            <div class="right">
-                <section id="home" class="active">
-                    <h1>万毒不侵&nbsp;</h1>
-                    <p>
-                        我，万毒不侵 WD ，是一只菜狗<br>
-                        麻辣仙人 / 微疯の虫 / 全沾攻城逝<br>
-                        75%特别能吃苦 / 社恐宅 / VR绝地武士 / 2.5次元<br>
-                        J.C.STAFF / camellia / 节奏光剑 / CSGO / MuseDash<br>
-                        镰池和马 / 魔法禁书目录 / 新海诚 / 你的名字<a href="https://blog.wdsky.top/" target="_blank"><font color="black">...</font></a><br>
-                        <br>
-                        <br>
-                        『 救赎之道，就在其中 』<br>
-                        <br>
-                        # SALVATION LIES WITHIN #
-                    </p>
-                </section>
-                <section id="archives">
-                  <h1>近期文章</h1>
-                    <ul class="archive-list">
-                        <li><a href="https://blog.wdsky.top">如果文章长时间不加载，请点此前往博客</a></li>
+
+    <section id="main_content">
+        <main>
+            <div class="content">
+                <div class="left">
+                    <div class="avatar">
+                        <img src="https://cdn.wdsky.top/favicon.ico" alt="avatar">
+                    </div>
+                    <ul class="menu">
+                        <li><a goto="#home" class="active"><i class="fa fa-home"></i>&nbsp;首页</a></li>
+                        <li><a goto="#navigate"><i class="fa fa-compass"></i>&nbsp;导航</a></li>
+                        <li><a goto="#feed"><i class="fa fa-rss"></i>&nbsp;动态</a></li>
+                        <li><a goto="#about"><i class="fa fa-user"></i>&nbsp;关于</a></li>
+                        <li><a goto="#donate"><i class="fa fa-heart"></i>&nbsp;捐赠</a></li>
+                        <li><a goto="#discover"><i class="fa fa-link"></i>&nbsp;发现</a></li>
                     </ul>
-                </section>
-                <section id="contact">
-                    <h1>捕捉方式</h1>
-                <div class="items">
-                    <a href="https://blog.wdsky.top" target="_blank" rel="noopener">
-                        <i class="fa fa-home"></i>
-                        <span>Blog</span>
-                    </a>
-                    <a href="https://github.com/cyjyyd" target="_blank" rel="noopener">
-                        <i class="fa fa-github"></i>
-                        <span>Github</span>
-                    </a>
-                    <a href="tencent://message/?uin=842590128" target="_blank" rel="noopener">
-                        <i class="fa fa-qq"></i>
-                        <span>QQ</span>
-                    </a>
-                    <a href="https://www.facebook.com/profile.php?id=100084117859979" target="_blank" rel="noopener">
-                        <i class="fa fa-facebook-official"></i>
-                        <span>Facebook</span>
-                    </a>
-                    <a href="https://t.me/CloudYearJet" target="_blank" rel="noopener">
-                        <i class="fa fa-telegram"></i>
-                        <span>Telegram</span>
-                    </a>
+                    <div class="copyright">
+                        Made with <i class="fa fa-heart"></i> by
+                        <br>
+                        <a href="https://fly.moe" target="_blank">Fly</a> & <a href="https://vov.moe" target="_blank">TJ</a>
+                        <br>Mod by WanDu
+                    </div>
                 </div>
-                </section>
-            <section id="donate">
-                <h1>拯救吃土的 万毒不侵</h1>
-                <p>
-                    <br>
-                    常言道，这个世界上最难治疗的病，莫过于穷病<br>
-                    So，救救孩纸吧！。<br>
-                    <br>BTC地址：33C59jRgoTJycjy4ybz8cXzV8wy1bVaDHU
-		    <br>ETH地址：0xCDa009275902928ab15e0f8276dE34F45a453936
-                </p>
-            </section>
+
+                <div class="right">
+                    <!-- 首页 -->
+                    <section id="home" class="active">
+                        <h1>万毒不侵&nbsp;</h1>
+                        <p>
+                            我，万毒不侵 WD ，是一只菜狗<br>
+                            麻辣仙人 / 微疯の虫 / 全沾攻城逝<br>
+                            75%特别能吃苦 / 社恐宅 / VR绝地武士 / 2.5次元<br>
+                            J.C.STAFF / camellia / 节奏光剑 / CSGO / MuseDash<br>
+                            镰池和马 / 魔法禁书目录 / 新海诚 / 你的名字<a href="https://blog.wdsky.top/" target="_blank"><font color="black">...</font></a><br>
+                            <br><br>
+                            『 救赎之道，就在其中 』<br><br>
+                            # SALVATION LIES WITHIN #
+                        </p>
+                    </section>
+
+                    <!-- 导航 -->
+                    <section id="navigate">
+                        <h1>🧭 全站导航</h1>
+                        <div id="nav-grid" class="nav-grid">
+                            <div class="nav-loading">加载导航中...</div>
+                        </div>
+                    </section>
+
+                    <!-- 动态 -->
+                    <section id="feed">
+                        <h1>📝 最新文章</h1>
+                        <ul id="archive-list" class="archive-list">
+                            <li><a href="https://blog.wdsky.top">加载中...</a></li>
+                        </ul>
+                    </section>
+
+                    <!-- 关于 -->
+                    <section id="about">
+                        <h1>📬 捕捉方式</h1>
+                        <div class="items">
+                            <a href="https://blog.wdsky.top" target="_blank" rel="noopener">
+                                <i class="fa fa-home"></i><span>Blog</span>
+                            </a>
+                            <a href="https://github.com/cyjyyd" target="_blank" rel="noopener">
+                                <i class="fa fa-github"></i><span>GitHub</span>
+                            </a>
+                            <a href="tencent://message/?uin=842590128" target="_blank" rel="noopener">
+                                <i class="fa fa-qq"></i><span>QQ</span>
+                            </a>
+                            <a href="https://www.facebook.com/profile.php?id=100084117859979" target="_blank" rel="noopener">
+                                <i class="fa fa-facebook-official"></i><span>Facebook</span>
+                            </a>
+                            <a href="https://t.me/CloudYearJet" target="_blank" rel="noopener">
+                                <i class="fa fa-telegram"></i><span>Telegram</span>
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- 捐赠 -->
+                    <section id="donate">
+                        <h1>💰 拯救吃土的 万毒不侵</h1>
+                        <p class="donate-sub">常言道，这个世界上最难治疗的病，莫过于穷病<br>So，救救孩纸吧！</p>
+                        <div class="crypto-cards">
+                            <div class="crypto-card">
+                                <div class="qr-wrap">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=000000&bg=FFFFFF&margin=8&data=bitcoin:33C59jRgoTJycjy4ybz8cXzV8wy1bVaDHU"
+                                         alt="BTC QR" onload="this.parentElement.classList.add('loaded')" width="120" height="120">
+                                </div>
+                                <span class="crypto-label"><i class="fa fa-bitcoin"></i> BTC</span>
+                                <code class="crypto-addr">33C59jRgoTJycjy4ybz8cXzV8wy1bVaDHU</code>
+                            </div>
+                            <div class="crypto-card">
+                                <div class="qr-wrap">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=000000&bg=FFFFFF&margin=8&data=ethereum:0xCDa009275902928ab15e0f8276dE34F45a453936"
+                                         alt="ETH QR" onload="this.parentElement.classList.add('loaded')" width="120" height="120">
+                                </div>
+                                <span class="crypto-label">ETH</span>
+                                <code class="crypto-addr">0xCDa009275902928ab15e0f8276dE34F45a453936</code>
+                            </div>
+                            <div class="crypto-card">
+                                <div class="qr-wrap">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=000000&bg=FFFFFF&margin=8&data=kaspa:qrk6zhq0yxn7ahaya4kmj4arq7h7flv4g9xzwgn7l5k7er8kmvm5gzshle0kl"
+                                         alt="KAS QR" onload="this.parentElement.classList.add('loaded')" width="120" height="120">
+                                </div>
+                                <span class="crypto-label">KAS</span>
+                                <code class="crypto-addr">kaspa:qrk6zhq0yxn7ahaya4kmj4arq7h7flv4g9xzwgn7l5k7er8kmvm5gzshle0kl</code>
+                            </div>
+                        </div>
+                        <p class="donate-note">感谢您的支持 ❤️</p>
+                    </section>
+
+                    <!-- 发现 -->
+                    <section id="discover">
+                        <h1>🔗 发现</h1>
+                        <div class="discover-links">
+                            <a href="https://blog.wdsky.top/sitemap.xml" target="_blank">
+                                <i class="fa fa-sitemap"></i> 站点地图
+                            </a>
+                            <a href="https://stats.wdsky.top" target="_blank">
+                                <i class="fa fa-server"></i> 服务器状态
+                            </a>
+                            <a href="https://blog.wdsky.top/feed/" target="_blank">
+                                <i class="fa fa-rss"></i> RSS 订阅
+                            </a>
+                        </div>
+                        <h3>🏷️ 友情链接</h3>
+                        <div id="friend-links" class="friend-links"></div>
+                    </section>
+                </div>
             </div>
-        </div>
-        <footer>
-        <br />
-        <p id="hitokoto">Loading...</p>
-        <br />
-        
-        
-        <div id="hitokoto">
-  <div>
-    
-    <!--下面是运行时间统计代码-->
-    <script>
-        function secondToDate(second) {
-            if (!second) {
-                    return 0;
-                    }
-            var time = new Array(0, 0, 0, 0, 0);
-            if (second >= 365 * 24 * 3600) {
-                time[0] = parseInt(second / (365 * 24 * 3600));
-                second %= 365 * 24 * 3600;
-                }
-            if (second >= 24 * 3600) {
-                time[1] = parseInt(second / (24 * 3600));
-                second %= 24 * 3600;
-                }
-            if (second >= 3600) {
-                time[2] = parseInt(second / 3600);
-                second %= 3600;
-                }
-            if (second >= 60) {
-                time[3] = parseInt(second / 60);
-                second %= 60;
-                }
-            if (second > 0) {
-                time[4] = second;
-                }
-            return time;
-        }
-    </script>
-    <script type="text/javascript" language="javascript">
-        function setTime() {
-            //下面是建站时间，月份需要-1
-            var create_time = Math.round(new Date(Date.UTC(2020, 10, 25, 9, 0, 0)).getTime() / 1000);
-            var timestamp = Math.round((new Date().getTime() + 8 * 60 * 60 * 1000) / 1000);
-            currentTime = secondToDate((timestamp - create_time));
-            currentTimeHtml = currentTime[0] + '年' + currentTime[1] + '天'
-                    + currentTime[2] + '时' + currentTime[3] + '分'
-                    + currentTime[4] + '秒';
-            document.getElementById("htmer_time").innerHTML = currentTimeHtml;
-        }
-        setInterval(setTime, 1000);
-    </script>
-    <span>在风雨飘摇中度过<span id="htmer_time"></span></span>
-    <!--运行时间代码结束位置-->
-    
-    | <a href="https://blog.wdsky.top/sitemap.xml" target="_blank">站点地图</a>
-  </div>
-  <div>
-    <a href="https://stats.wdsky.top/" target="_blank">服务器运行状态</a>
-  </div>
+            <footer>
+                <br>
+                <p id="hitokoto-footer">Loading...</p>
+                <br>
+                <span>在风雨飘摇中度过<span id="htmer_time_footer"></span></span>
+                |
+                <a href="https://blog.wdsky.top/sitemap.xml" target="_blank">站点地图</a>
+                |
+                <a href="https://stats.wdsky.top" target="_blank">服务器运行状态</a>
+                <br>
+            </footer>
+        </main>
+    </section>
 </div>
-        <br/>
-        </footer>
-    
-    </main>
-        </section>
-    <script src="js/bideo.js"></script>
-    <script>
-    var videoUrls = [
-        'https://cdn.wdsky.top/doyoulikerain.mp4',
-        'https://cdn.wdsky.top/BV1QWPqedE89-heaven-dungeon.mp4',
-        'https://cdn.wdsky.top/BV1SMQUYpEjT-superhatred.mp4',
-        'https://cdn.wdsky.top/av95473051.mp4',
-        'https://cdn.wdsky.top/BV1is411w7fb.mp4',
-        'https://cdn.wdsky.top/BV14X4y1m7CQ-YourName.mp4'
-        ];
-    var videoUrl = videoUrls[Math.floor(Math.random()*videoUrls.length)];
-    var bv = new Bideo();
-    bv.init({
-      videoEl: document.querySelector('#background_video'),
-      container: document.querySelector('body'),
-      resize: true,
-      src: [
-        {
-          src: videoUrl,
-          type: 'video/mp4'
-        }
-      ],
-      onLoad: function () {
-        document.querySelector('#video_cover').style.display = 'none';
-      }
-    });
-  </script>
-    <script src="js/main.js"></script>
-</div>
- 
+
+<script>
+// 内嵌友链数据，避免 file:// 协议下 fetch 失败
+var FRIEND_DATA = {
+  "links": [
+    { "name": "Fly", "url": "https://fly.moe", "desc": "Fly 的个人主页", "avatar": "" },
+    { "name": "TJ", "url": "https://vov.moe", "desc": "TJ 的小站", "avatar": "" }
+  ]
+};
+// 内嵌导航数据，避免 file:// 协议下 fetch 失败
+var NAV_DATA = {
+  "categories": [
+    {
+      "name": "内容与创作",
+      "icon": "fa-leaf",
+      "items": [
+        { "name": "博客", "url": "https://blog.wdsky.top", "icon": "fa-edit", "desc": "技术文章 / 游戏 / 区块链 / 20+篇", "cdn-icon": "fa-bolt", "cdn-title": "EdgeOne CDN" },
+        { "name": "Myriad", "url": "https://myriad.wdsky.top", "icon": "fa-th-large", "desc": "AI聚合个人动态 · Astro 6 SPA · PWA", "cdn-icon": "fa-bolt", "cdn-title": "EdgeOne CDN" },
+        { "name": "Beat Saber", "url": "https://bs.wdsky.top", "icon": "fa-headphones", "desc": "节奏光剑教程镜像站", "cdn-icon": "fa-cloud", "cdn-title": "Cloudflare" }
+      ]
+    },
+    {
+      "name": "工具与服务",
+      "icon": "fa-wrench",
+      "items": [
+        { "name": "网盘", "url": "https://openlist.wdsky.top", "icon": "fa-cloud-upload", "desc": "OpenList 个人文件", "cdn-icon": "fa-cloud", "cdn-title": "Cloudflare" },
+        { "name": "服务器状态", "url": "https://stats.wdsky.top", "icon": "fa-heartbeat", "desc": "Komari 面板 · 实时监控", "cdn-icon": "fa-cloud", "cdn-title": "Cloudflare" },
+        { "name": "Knode", "url": "https://knode.wdsky.top", "icon": "fa-code-fork", "desc": "Kaspa节点健康监测 · 中国境内", "cdn-icon": "fa-cloud", "cdn-title": "Cloudflare" }
+      ]
+    },
+    {
+      "name": "外部链接",
+      "icon": "fa-external-link",
+      "items": [
+        { "name": "GitHub", "url": "https://github.com/cyjyyd", "icon": "fa-github", "desc": "开源项目", "cdn-icon": "", "cdn-title": "" },
+        { "name": "Telegram", "url": "https://t.me/CloudYearJet", "icon": "fa-send", "desc": "联系我", "cdn-icon": "", "cdn-title": "" }
+      ]
+    }
+  ]
+};
+</script>
+<script src="js/bideo.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
-

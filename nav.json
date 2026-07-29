@@ -1,0 +1,30 @@
+{
+  "categories": [
+    {
+      "name": "内容与创作",
+      "icon": "fa-leaf",
+      "items": [
+        { "name": "博客", "url": "https://blog.wdsky.top", "icon": "fa-edit", "desc": "技术文章 / 游戏 / 区块链 / 20+篇", "cdn-icon": "fa-bolt", "cdn-title": "EdgeOne CDN" },
+        { "name": "Myriad", "url": "https://myriad.wdsky.top", "icon": "fa-th-large", "desc": "AI聚合个人动态 · Astro 6 SPA · PWA", "cdn-icon": "fa-bolt", "cdn-title": "EdgeOne CDN" },
+        { "name": "Beat Saber", "url": "https://bs.wdsky.top", "icon": "fa-headphones", "desc": "节奏光剑教程镜像站", "cdn-icon": "fa-cloud", "cdn-title": "Cloudflare" }
+      ]
+    },
+    {
+      "name": "工具与服务",
+      "icon": "fa-wrench",
+      "items": [
+        { "name": "网盘", "url": "https://openlist.wdsky.top", "icon": "fa-cloud-upload", "desc": "OpenList 个人文件", "cdn-icon": "fa-cloud", "cdn-title": "Cloudflare" },
+        { "name": "服务器状态", "url": "https://stats.wdsky.top", "icon": "fa-heartbeat", "desc": "Komari 面板 · 实时监控", "cdn-icon": "fa-cloud", "cdn-title": "Cloudflare" },
+        { "name": "Knode", "url": "https://knode.wdsky.top", "icon": "fa-code-fork", "desc": "Kaspa节点健康监测 · 中国境内", "cdn-icon": "fa-cloud", "cdn-title": "Cloudflare" }
+      ]
+    },
+    {
+      "name": "外部链接",
+      "icon": "fa-external-link",
+      "items": [
+        { "name": "GitHub", "url": "https://github.com/cyjyyd", "icon": "fa-github", "desc": "开源项目", "cdn-icon": "", "cdn-title": "" },
+        { "name": "Telegram", "url": "https://t.me/CloudYearJet", "icon": "fa-send", "desc": "联系我", "cdn-icon": "", "cdn-title": "" }
+      ]
+    }
+  ]
+}
