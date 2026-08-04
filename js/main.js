@@ -27,6 +27,7 @@ if (useVideo) {
         videoEl: document.querySelector('#background_video'),
         container: document.querySelector('body'),
         resize: true,
+        autoplay: false,
         src: [{ src: videoUrl, type: 'video/mp4' }],
         onLoad: function () {
             document.querySelector('#video_cover').style.display = 'none';
@@ -53,9 +54,13 @@ document.getElementById('fold').addEventListener('click', function () {
 
 // --- Volume Control ---
 var savedVol = 0;
+var userEnabledSound = false;
 try {
     var s = localStorage.getItem('bgVideoVolume');
-    if (s !== null) savedVol = parseFloat(s);
+    if (s !== null) {
+        var v = parseFloat(s);
+        if (!isNaN(v)) savedVol = Math.max(0, Math.min(1, v));
+    }
 } catch (e) {}
 
 function updateVolumeIcon(vol) {
@@ -74,17 +79,51 @@ function setVolume(val) {
     document.getElementById('volume-slider').value = Math.round(val * 100);
     updateVolumeIcon(val);
     if (val > 0) {
+        userEnabledSound = true;
         savedVol = val;
         try { localStorage.setItem('bgVideoVolume', val); } catch (e) {}
     }
 }
 
 if (useVideo) {
-    bv.videoEl.volume = 0;
-    bv.videoEl.muted = true;
+    bv.videoEl.volume = savedVol;
+    bv.videoEl.muted = (savedVol === 0);
 }
 document.getElementById('volume-slider').value = Math.round(savedVol * 100);
-updateVolumeIcon(0);
+updateVolumeIcon(savedVol);
+
+if (useVideo) {
+    // 浏览器自动播放策略处理：
+    // 有声自动播放被拦截时降级为静音播放，首次用户交互后恢复已保存的音量。
+    bv.videoEl.addEventListener('canplay', function () {
+        var p = bv.videoEl.play();
+        if (p && p.catch) {
+            p.catch(function () {
+                if (!userEnabledSound && savedVol > 0) {
+                    bv.videoEl.muted = true;
+                    var p2 = bv.videoEl.play();
+                    if (p2 && p2.catch) p2.catch(function () {});
+                    updateVolumeIcon(0);
+                }
+            });
+        }
+    });
+    var enableSavedSound = function () {
+        if (savedVol > 0 && bv.videoEl.muted) {
+            userEnabledSound = true;
+            bv.videoEl.muted = false;
+            var p = bv.videoEl.play();
+            if (p && p.catch) p.catch(function () {});
+            updateVolumeIcon(savedVol);
+        }
+        document.removeEventListener('click', enableSavedSound);
+        document.removeEventListener('keydown', enableSavedSound);
+        document.removeEventListener('touchstart', enableSavedSound);
+    };
+    document.addEventListener('click', enableSavedSound);
+    document.addEventListener('keydown', enableSavedSound);
+    document.addEventListener('touchstart', enableSavedSound);
+}
 
 document.getElementById('volume-slider').addEventListener('input', function () {
     if (useVideo) setVolume(this.value / 100);
@@ -93,9 +132,8 @@ document.getElementById('volume-slider').addEventListener('input', function () {
 document.querySelector('#volume i').addEventListener('click', function (e) {
     e.stopPropagation();
     if (!useVideo) return;
-    var cur = bv.videoEl.volume;
-    if (cur === 0) {
-        var restore = savedVol > 0 ? savedVol : 0.3;
+    if (bv.videoEl.muted) {
+        var restore = bv.videoEl.volume > 0 ? bv.videoEl.volume : (savedVol > 0 ? savedVol : 0.3);
         setVolume(restore);
     } else {
         setVolume(0);

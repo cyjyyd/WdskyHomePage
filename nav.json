@@ -13,6 +13,7 @@
       "name": "工具与服务",
       "icon": "fa-wrench",
       "items": [
+        { "name": "Chat", "url": "https://chat.wdsky.top", "icon": "fa-comments", "desc": "LibreChat · AI 对话", "cdn-icon": "fa-cloud", "cdn-title": "Cloudflare" },
         { "name": "网盘", "url": "https://openlist.wdsky.top", "icon": "fa-cloud-upload", "desc": "OpenList 个人文件", "cdn-icon": "fa-cloud", "cdn-title": "Cloudflare" },
         { "name": "服务器状态", "url": "https://stats.wdsky.top", "icon": "fa-heartbeat", "desc": "Komari 面板 · 实时监控", "cdn-icon": "fa-cloud", "cdn-title": "Cloudflare" },
         { "name": "Knode", "url": "https://knode.wdsky.top", "icon": "fa-code-fork", "desc": "Kaspa节点健康监测 · 中国境内", "cdn-icon": "fa-cloud", "cdn-title": "Cloudflare" }

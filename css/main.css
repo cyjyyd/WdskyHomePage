@@ -29,6 +29,12 @@ main .content{display:flex;margin:2em auto;background:rgba(255,255,255,.25);back
 .left .menu li{margin-top:.7em}
 .left .menu li a{color:#fff;cursor:pointer;font-size:.9em}
 .left .menu li a.active{font-size:1.15em}
+.left .menu li a .fa-home{color:#38bdf8}
+.left .menu li a .fa-compass{color:#fbbf24}
+.left .menu li a .fa-rss{color:#fb923c}
+.left .menu li a .fa-user{color:#a78bfa}
+.left .menu li a .fa-heart{color:#d43f57}
+.left .menu li a .fa-link{color:#22d3ee}
 .left .copyright{color:#fff;font-size:9pt}
 .left .copyright a{color:#fff}
 /* Right Box */
@@ -52,6 +58,7 @@ footer #hitokoto{text-shadow:2px 1px 2px #666}
 .archive-list a{color:#fff;font-size:.95em}
 .archive-list .meta{color:rgba(255,255,255,.6);font-size:70%}
 #navigate h1,#feed h1,#about h1,#donate h1,#discover h1{margin-top:.6em;font-size:1.6em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+#discover h3{font-size:1.1em;color:#fff;margin-top:1em;text-shadow:0 1px 3px rgba(0,0,0,.3)}
 #home h1,#home p,#home a,#home{color:#000;text-shadow:none}
 #home h1{margin-top:1em;font-size:2em}
 #home p{margin-top:2.5em;font-size:1.2em}
@@ -148,6 +155,27 @@ body.folded #overlay,body.folded #main_content{opacity:0;pointer-events:none}
 .friend-info{display:flex;flex-direction:column;gap:.05em;min-width:0}
 .friend-name{font-size:.85em;font-weight:600}
 .friend-desc{font-size:.65em;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== v2 新增: 卡片左侧图标配色 ===== */
+/* 导航卡片 */
+.nav-card-icon .fa-edit{color:#fbbf24}
+.nav-card-icon .fa-th-large{color:#a78bfa}
+.nav-card-icon .fa-headphones{color:#f43f5e}
+.nav-card-icon .fa-comments{color:#22d3ee}
+.nav-card-icon .fa-cloud-upload{color:#60a5fa}
+.nav-card-icon .fa-heartbeat{color:#4ade80}
+.nav-card-icon .fa-code-fork{color:#facc15}
+.nav-card-icon .fa-github{color:#e2e8f0}
+.nav-card-icon .fa-send{color:#38bdf8}
+/* 友链卡片占位图标（未设置头像时） */
+.friend-card:nth-child(1) .friend-avatar i{color:#fbbf24}
+.friend-card:nth-child(2) .friend-avatar i{color:#22d3ee}
+.friend-card:nth-child(3) .friend-avatar i{color:#a78bfa}
+.friend-card:nth-child(4) .friend-avatar i{color:#fb7185}
+/* 发现链接 */
+.discover-links .fa-sitemap{color:#fbbf24}
+.discover-links .fa-server{color:#4ade80}
+.discover-links .fa-rss{color:#fb923c}
 
 @media(max-width:480px){
     .nav-cards{grid-template-columns:1fr}
