@@ -59,6 +59,17 @@ Demo: [wdsky.top](https://wdsky.top)
 - 缺少移动适配 → 3 断点全面响应式
 - FA6 图标缺失 → FA4.7 全兼容
 
+### v2.1 健壮性优化
+- 动态内容改用 DOM API + textContent 渲染，URL 协议白名单校验，杜绝 XSS / javascript: 注入
+- 所有网络请求增加超时、HTTP 状态码与数据结构校验；一言重试次数上限，避免无限递归
+- 视频加载失败自动换源，多次失败降级为图片背景；随机图失败回退本地 bg.webp；尊重省流模式
+- 静音状态可持久化；修复点击音量按钮与自动解锁冲突
+- 菜单支持 URL hash 深链接与键盘操作，控件补充 ARIA 属性
+- 二维码加载失败显示提示，不再无限骨架屏
+- 导航/友链：HTTP 环境以 JSON 文件为准，file:// 或加载失败时使用内嵌数据兜底
+- Service Worker：逐个预缓存、HTML/JSON 网络优先、静态资源 SWR、离线回退、跳过 Range 请求
+- 移除未使用的 APlayer / loading 样式（约 13KB）
+
 ### 删除
 - APlayer 播放器（未使用）
 - 旧版 #donate #contact #archives 分散布局
@@ -68,16 +79,16 @@ Demo: [wdsky.top](https://wdsky.top)
 ## 项目结构
 
 ```
-├── index.html          # 主页面 (263行)
+├── index.html          # 主页面
 ├── nav.json            # 导航数据 (3分类9项)
 ├── friend-links.json   # 友链数据
 ├── manifest.json       # PWA 清单
 ├── sw.js               # Service Worker
 ├── css/
-│   ├── main.css        # 主样式 (165行)
+│   ├── main.css        # 主样式
 │   └── font-awesome.*  # FA 4.7 图标库
 ├── js/
-│   ├── main.js         # 核心逻辑 (337行, 原生JS)
+│   ├── main.js         # 核心逻辑 (原生JS, IIFE 模块化)
 │   └── bideo.js        # 视频背景播放器
 ├── img/                # 图片素材
 ├── fonts/              # 字体文件

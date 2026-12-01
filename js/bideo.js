@@ -58,7 +58,10 @@
           self.opt.onLoad && self.opt.onLoad();
           self.onLoadCalled = true;
         }
-        if (self.opt.autoplay !== false) self.videoEl.play();
+        if (self.opt.autoplay !== false) {
+          var p = self.videoEl.play();
+          if (p && p.catch) p.catch(function () {});
+        }
       });
 
       // If resizing is required (resize video as window/container resizes)
@@ -70,7 +73,7 @@
       this.startTime = (new Date()).getTime();
 
       // Create `source` for video
-      this.opt.src.forEach(function (srcOb, i, arr) {
+      (Array.isArray(this.opt.src) ? this.opt.src : []).forEach(function (srcOb, i, arr) {
         var key
           , val
           , source = document.createElement('source');
@@ -102,7 +105,6 @@
               self.opt.muteButton.style.backgroundImage = "url('" + self.opt._muteImage + "')";
           }
           self.videoEl.muted = !self.videoEl.muted;
-          console.log(self.videoEl.muted);
         }, false);
       }
 
@@ -114,11 +116,14 @@
     // Also called when window/container is resized
     this.resize = function () {
       // IE/Edge still don't support object-fit: cover
-      if ('object-fit' in document.body.style) return;
+      if ('objectFit' in document.body.style || 'object-fit' in document.body.style) return;
 
       // Video's intrinsic dimensions
       var w = this.videoEl.videoWidth
         , h = this.videoEl.videoHeight;
+
+      // Metadata not ready yet: avoid division by zero / NaN sizes
+      if (!w || !h) return;
 
       // Intrinsic ratio
       // Will be more than 1 if W > H and less if H > W
